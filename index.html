@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entretien Professionnel - Générale d'Optique</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.4.4/lz-string.min.js"></script>
+<style>
+:root{--g:#00843D;--gl:#34A85A;--gp:#E8F5EE;--dk:#1A1A1A;--md:#4A4A4A;--lt:#F2F8F4;--bd:#B2D8C1;--bg:#EEEBE3;--r:6px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);min-height:100vh;padding:16px 10px 56px;color:var(--dk);-webkit-text-size-adjust:100%}
+
+.banner{max-width:880px;margin:0 auto 10px;padding:9px 16px;border-radius:7px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FFF3CD;border:1.5px solid var(--g);color:#856404}
+.banner .badge{padding:2px 9px;border-radius:10px;font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:700;background:var(--g);color:#fff}
+#roBanner{display:none;max-width:880px;margin:0 auto 10px;padding:10px 16px;border-radius:7px;font-size:12.5px;font-weight:600;background:#E8F4E8;border:1.5px solid #27AE60;color:#1E7E34;align-items:center;gap:10px}
+
+#restoreBar{display:none;max-width:880px;margin:0 auto 10px;padding:9px 14px;border-radius:7px;font-size:12px;background:#fff;border:1.5px solid var(--bd);align-items:center;gap:12px;flex-wrap:wrap}
+#restoreBar span{flex:1;color:var(--md);font-weight:600;min-width:180px}
+#restoreBar button{font-family:'DM Sans',sans-serif;font-size:11.5px;font-weight:600;border-radius:6px;padding:6px 12px;cursor:pointer;border:none}
+#restoreBar .r-ok{background:var(--g);color:#fff}
+#restoreBar .r-no{background:transparent;border:1.5px solid var(--bd);color:var(--md)}
+
+.tb{position:sticky;top:0;z-index:60;max-width:880px;margin:0 auto 12px;display:flex;gap:7px;justify-content:flex-end;flex-wrap:wrap;background:var(--bg);padding:9px 2px;box-shadow:0 8px 14px -12px rgba(0,0,0,.4)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 17px;border:none;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn svg{width:15px;height:15px}
+.bg{background:var(--g);color:#fff}.bg:hover{background:var(--gl)}
+.bdk{background:var(--dk);color:#fff}.bdk:hover{background:#333}
+.bol{background:transparent;border:2px solid var(--g);color:var(--g)}.bol:hover{background:var(--gp)}
+.rodl{display:none}
+
+#wrap{max-width:880px;margin:0 auto;background:#fff;border-radius:10px;box-shadow:0 6px 30px rgba(0,0,0,.12);overflow:hidden}
+.hdr{background:#fff;border-bottom:2.5px solid var(--g);padding:16px 28px;display:flex;align-items:center;gap:16px}
+.logo{font-family:'DM Sans',sans-serif;font-size:19px;font-weight:700;color:var(--g);letter-spacing:2.5px;line-height:1}
+.logos{font-size:9px;letter-spacing:5px;color:#888;text-transform:uppercase;margin-top:3px}
+.hline{flex:1;height:1px;background:linear-gradient(to right,var(--g),transparent);margin:0 14px}
+.htit{text-align:right}
+.htit h1{font-family:'Playfair Display',serif;font-size:15px;color:var(--dk);font-weight:600;line-height:1.25}
+.sdis{font-size:10px;color:var(--g);margin-top:3px;font-weight:600;letter-spacing:.5px}
+
+.fb{padding:16px 24px 22px}
+.lbl{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--g);margin-bottom:4px;display:block}
+.note{font-size:10.5px;color:var(--md);font-style:italic;margin-top:2px}
+.inp{border:none;border-bottom:1.5px solid var(--bd);padding:5px 2px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:var(--dk);background:transparent;outline:none;transition:border-color .2s;width:100%}
+.inp:focus{border-bottom-color:var(--g)}
+.sel{width:100%;border:none;border-bottom:1.5px solid var(--bd);padding:6px 22px 6px 2px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--dk);background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2300843D' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 2px center;outline:none;cursor:pointer;appearance:none}
+.ta{width:100%;border:1.5px solid var(--bd);border-radius:var(--r);padding:9px 11px;font-family:'DM Sans',sans-serif;font-size:13px;line-height:1.5;color:var(--dk);background:#fff;outline:none;resize:none;overflow:hidden;min-height:64px;transition:border-color .2s}
+.ta:focus{border-color:var(--g)}
+
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fg{display:flex;flex-direction:column;margin-bottom:14px}
+.idblk{padding:4px 0 10px;border-bottom:1.5px solid var(--gp);margin-bottom:18px}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.chip{padding:7px 14px;border:1.5px solid var(--bd);border-radius:18px;background:#fff;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:var(--md);cursor:pointer;transition:all .15s}
+.chip:hover{border-color:var(--g)}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+
+.sec{margin:18px 0;border:1.5px solid var(--bd);border-radius:8px;overflow:hidden}
+.sec-hd{display:flex;align-items:center;gap:11px;padding:11px 16px;background:var(--lt);border-left:4px solid var(--g)}
+.sec-no{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--g);line-height:1;min-width:24px}
+.sec-tt{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--dk)}
+.sec-sub{font-size:10px;color:var(--md);font-weight:500;margin-top:1px}
+.sec-bd{padding:16px 16px 6px}
+.sub{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--dk);margin:6px 0 9px;padding-left:9px;border-left:3px solid var(--gp)}
+
+.tbl{width:100%;border-collapse:collapse;margin:4px 0 10px;font-size:12px}
+.tbl th{background:var(--g);color:#fff;font-weight:600;text-align:left;padding:8px 10px;font-size:10.5px;letter-spacing:.3px;border:1px solid var(--g)}
+.tbl td{border:1px solid var(--bd);padding:6px 9px;vertical-align:top}
+.tbl td.lab{background:var(--gp);font-weight:600;color:var(--dk);width:30%}
+.tbl .cinp{border:none;width:100%;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--dk);background:transparent;outline:none;padding:2px 0}
+.tbl .cta{border:none;width:100%;font-family:'DM Sans',sans-serif;font-size:12px;line-height:1.45;color:var(--dk);background:transparent;outline:none;resize:none;overflow:hidden;min-height:38px;padding:2px 0}
+.tbl .csel{border:none;width:100%;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--dk);background:transparent;outline:none;cursor:pointer;appearance:none;padding:2px 0}
+
+.seg{display:inline-flex;border:1.5px solid var(--bd);border-radius:6px;overflow:hidden}
+.seg button{border:none;background:#fff;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;color:var(--md);padding:5px 12px;cursor:pointer;transition:all .12s}
+.seg button+button{border-left:1.5px solid var(--bd)}
+.seg button.on-y{background:#27AE60;color:#fff}
+.seg button.on-n{background:#C0392B;color:#fff}
+
+.chk{display:flex;align-items:flex-start;gap:9px;margin:7px 0;font-size:12.5px;color:var(--dk);cursor:pointer;line-height:1.4}
+.chk input{margin-top:2px;width:15px;height:15px;accent-color:var(--g);flex:none}
+
+.sigwrap{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
+.sigbox{border:1.5px solid var(--bd);border-radius:8px;overflow:hidden;background:#fff}
+.sigttl{background:var(--g);color:#fff;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:7px 12px}
+.sigarea{height:90px;background:#fff}
+.sigfoot{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;border-top:1px solid var(--bd);min-height:30px}
+.sigts{font-size:10.5px;color:#333;font-weight:600}
+.sigclr{background:transparent;border:none;color:var(--g);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;cursor:pointer;padding:2px 4px}
+.sigclr:hover{text-decoration:underline}
+
+.foot{padding:12px 24px 18px;font-size:10.5px;color:var(--md);text-align:center;border-top:1px solid var(--gp);line-height:1.5}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--dk);color:#fff;padding:12px 22px;border-radius:8px;font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:all .25s;z-index:9999;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.sp{position:fixed;inset:0;background:rgba(238,235,227,.7);display:none;align-items:center;justify-content:center;z-index:9998}
+.sp.show{display:flex}
+.sp div{width:42px;height:42px;border:4px solid var(--gp);border-top-color:var(--g);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:9997;padding:18px}
+.modal.show{display:flex}
+.modal .box{background:#fff;border-radius:12px;max-width:480px;width:100%;padding:22px;box-shadow:0 18px 60px rgba(0,0,0,.3)}
+.modal h3{font-family:'Playfair Display',serif;font-size:18px;margin-bottom:6px}
+.modal p{font-size:12.5px;color:var(--md);margin-bottom:14px;line-height:1.5}
+.modal .lk{display:flex;gap:6px;margin-bottom:14px}
+.modal .lk input{flex:1;border:1.5px solid var(--bd);border-radius:6px;padding:9px 11px;font-size:12px;color:var(--dk);outline:none}
+.modal .x{display:flex;justify-content:flex-end;gap:8px}
+
+/* lecture seule (vue RH) */
+body.ro .editonly{display:none}
+body.ro .rodl{display:inline-flex}
+body.ro .banner{display:none}
+body.ro #roBanner{display:flex}
+body.ro #restoreBar{display:none!important}
+body.ro .sigclr{display:none}
+body.capturing .sigclr{display:none}
+body.ro .inp,body.ro .sel,body.ro .ta,body.ro .cinp,body.ro .cta,body.ro .csel,body.ro .chip,body.ro .seg button,body.ro .chk input{pointer-events:none}
+
+@media(max-width:680px){
+  .r2,.sigwrap{grid-template-columns:1fr}
+  .fb{padding:14px 16px 18px}
+  .hdr{padding:14px 18px}
+  .htit h1{font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<div class="banner editonly">
+  <span class="badge">RH</span>
+  <span>Entretien professionnel — à compléter pendant l'entretien, puis signer. « Envoyer au RH » génère un lien court de téléchargement.</span>
+</div>
+<div id="roBanner"></div>
+
+<div id="restoreBar">
+  <span id="restoreInfo"></span>
+  <button class="r-ok" onclick="doRestore()">Reprendre</button>
+  <button class="r-no" onclick="doFresh()">Nouvel entretien</button>
+</div>
+
+<div class="tb">
+  <button class="btn bol editonly" onclick="saveDraft()" title="Générer un lien pour préremplir / reprendre plus tard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Lien brouillon</button>
+  <button class="btn bg editonly" onclick="exportPDF()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>Exporter en PDF</button>
+  <button class="btn bdk editonly" onclick="sendRH()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18v14H3z"/><path d="M3 6l9 7 9-7"/></svg>Envoyer au RH</button>
+  <button class="btn bg rodl" onclick="exportPDF()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>Télécharger le PDF</button>
+</div>
+
+<div id="wrap">
+  <div class="hdr pb">
+    <div style="display:flex;align-items:center;gap:12px">
+      <svg width="34" height="34" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><ellipse cx="22" cy="22" rx="20" ry="13" fill="none" stroke="#00843D" stroke-width="2.5"/><circle cx="22" cy="22" r="7" fill="#00843D"/><circle cx="24.5" cy="19.5" r="2.5" fill="rgba(255,255,255,0.85)"/></svg>
+      <div>
+        <div class="logo">GÉNÉRALE</div>
+        <div class="logos">D'Optique</div>
+      </div>
+    </div>
+    <div class="hline"></div>
+    <div class="htit">
+      <h1>Entretien Professionnel</h1>
+      <div class="sdis">Générale d'Optique</div>
+    </div>
+  </div>
+
+  <div class="fb">
+
+    <div class="idblk pb">
+      <div class="r2">
+        <div class="fg"><label class="lbl">Nom</label><input class="inp" data-k="nom"></div>
+        <div class="fg"><label class="lbl">Prénom</label><input class="inp" data-k="prenom"></div>
+      </div>
+      <div class="r2">
+        <div class="fg"><label class="lbl">Société</label>
+          <select class="sel" data-k="societe">
+            <option value="">-- Sélectionnez la société --</option>
+            <option>Chato</option><option>Chemillo</option><option>Cholo</option>
+            <option>Dunes</option><option>Ecume</option><option>Formio</option>
+            <option>Marais</option><option>Mudo</option><option>Niorto</option>
+          </select>
+        </div>
+        <div class="fg"><label class="lbl">Date de l'entretien</label><input class="inp" type="date" data-k="dateEntretien"></div>
+      </div>
+      <div class="r2">
+        <div class="fg"><label class="lbl">Poste occupé</label><input class="inp" data-k="posteOccupe"></div>
+        <div class="fg"><label class="lbl">Date d'embauche</label><input class="inp" type="date" data-k="dateEmbauche"></div>
+      </div>
+      <div class="fg"><label class="lbl">Manager chargé(e) de l'entretien</label><input class="inp" data-k="manager"></div>
+      <div class="fg" style="margin-bottom:2px">
+        <label class="lbl">Nature de l'entretien</label>
+        <div class="chips" data-chip="nature">
+          <button type="button" class="chip" data-v="Périodique">Périodique</button>
+          <button type="button" class="chip" data-v="Absence longue durée">Absence longue durée</button>
+          <button type="button" class="chip" data-v="Bilan à 6 ans">Bilan à 6 ans</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec pb">
+      <div class="sec-hd"><span class="sec-no">1</span><div><div class="sec-tt">Parcours professionnel du collaborateur</div><div class="sec-sub">Cf. CV en annexe</div></div></div>
+      <div class="sec-bd">
+        <div class="fg"><label class="lbl">Résumé du parcours professionnel</label>
+          <textarea class="ta" data-k="resumeParcours" style="min-height:80px"></textarea></div>
+      </div>
+    </div>
+
+    <div class="sec pb">
+      <div class="sec-hd"><span class="sec-no">2</span><div><div class="sec-tt">Description du poste du collaborateur</div><div class="sec-sub">Cf. fiche de poste en annexe</div></div></div>
+      <div class="sec-bd">
+        <div class="fg"><label class="lbl">Intitulé du poste</label><input class="inp" data-k="intitulePoste"></div>
+        <div class="fg"><label class="lbl">Missions principales du poste</label>
+          <textarea class="ta" data-k="missionsPoste" style="min-height:80px"></textarea></div>
+      </div>
+    </div>
+
+    <div class="sec pb">
+      <div class="sec-hd"><span class="sec-no">3</span><div><div class="sec-tt">Hier</div><div class="sec-sub">Depuis le dernier entretien professionnel</div></div></div>
+      <div class="sec-bd">
+        <div class="r2">
+          <div class="fg"><label class="lbl">Date du dernier entretien</label><input class="inp" type="date" data-k="dateDernier"></div>
+          <div class="fg"><label class="lbl">Nature du dernier entretien</label>
+            <div class="chips" data-chip="natureDernier">
+              <button type="button" class="chip" data-v="Entretien annuel">Entretien annuel</button>
+              <button type="button" class="chip" data-v="Reprise d'activité">Suite à une reprise d'activité</button>
+            </div>
+            <div class="note">Reprise : congé maternité, temps partiel, congé parental…</div>
+          </div>
+        </div>
+        <div class="fg"><label class="lbl">Nom, prénom et fonction de la personne chargée de l'entretien</label><input class="inp" data-k="chargeDernier"></div>
+        <div class="fg"><label class="lbl">Si aucun entretien n'a été réalisé, indiquer les motifs</label>
+          <textarea class="ta" data-k="motifsAucun"></textarea></div>
+
+        <div class="sub">Évolutions significatives constatées depuis le dernier entretien professionnel</div>
+        <div class="fg"><textarea class="ta" data-k="evolutionsSignif" style="min-height:70px"></textarea></div>
+
+        <div class="sub">Actions mises en œuvre depuis le dernier entretien professionnel</div>
+        <table class="tbl">
+          <thead><tr><th>Évolutions</th><th style="width:120px">Oui / Non</th><th>Si oui, préciser</th></tr></thead>
+          <tbody id="evoTable"></tbody>
+        </table>
+
+        <div class="sub">Si le salarié a suivi une ou plusieurs formations, quel bilan en tire-t-il ?</div>
+        <div class="fg"><textarea class="ta" data-k="bilanFormations" style="min-height:70px"></textarea></div>
+      </div>
+    </div>
+
+    <div class="sec pb">
+      <div class="sec-hd"><span class="sec-no">4</span><div><div class="sec-tt">Aujourd'hui</div><div class="sec-sub">Projet professionnel et situation de l'entreprise</div></div></div>
+      <div class="sec-bd">
+        <div class="fg"><label class="lbl">Quel regard portez-vous sur votre emploi actuel ?</label>
+          <textarea class="ta" data-k="regardEmploi" style="min-height:70px"></textarea></div>
+
+        <table class="tbl">
+          <thead><tr><th>Aspiration du salarié, ses projets<br><span style="font-weight:400">(évolution, changement de poste / d'horaires, mobilité)</span></th><th>Observations de l'employeur</th></tr></thead>
+          <tbody>
+            <tr><td><b>À court terme (1 à 2 ans)</b><br><textarea class="cta" data-k="aspCourt"></textarea></td><td><textarea class="cta" data-k="obsCourt"></textarea></td></tr>
+            <tr><td><b>À moyen terme (2 à 5 ans)</b><br><textarea class="cta" data-k="aspMoyen"></textarea></td><td><textarea class="cta" data-k="obsMoyen"></textarea></td></tr>
+            <tr><td><b>Atouts / freins pour mener à bien ce projet</b><br><textarea class="cta" data-k="aspAtouts"></textarea></td><td><textarea class="cta" data-k="obsAtouts"></textarea></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sec pb">
+      <div class="sec-hd"><span class="sec-no">5</span><div><div class="sec-tt">Demain</div><div class="sec-sub">Actions à mettre en œuvre</div></div></div>
+      <div class="sec-bd">
+        <table class="tbl">
+          <thead><tr><th style="width:24%">Actions</th><th style="width:24%">Dispositif utilisé</th><th>Modalités<br><span style="font-weight:400">(hors temps de travail, e-learning…)</span></th><th style="width:110px">Date prévisionnelle</th></tr></thead>
+          <tbody id="demainTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sec pb">
+      <div class="sec-hd"><span class="sec-no">6</span><div><div class="sec-tt">Conclusion de l'entretien</div></div></div>
+      <div class="sec-bd">
+        <div class="r2">
+          <div class="fg"><label class="lbl">Conclusion du salarié</label><textarea class="ta" data-k="conclSalarie" style="min-height:80px"></textarea></div>
+          <div class="fg"><label class="lbl">Conclusion du manager en charge de l'entretien</label><textarea class="ta" data-k="conclManager" style="min-height:80px"></textarea></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec pb">
+      <div class="sec-hd"><span class="sec-no">7</span><div><div class="sec-tt">Signatures</div></div></div>
+      <div class="sec-bd">
+        <div class="sigwrap">
+          <div class="sigbox">
+            <div class="sigttl">Salarié</div>
+            <div class="sigarea" id="sigSalArea"></div>
+            <div class="sigfoot"><span class="sigts" id="tsS"></span><button class="sigclr" onclick="clrSig('S')">Effacer</button></div>
+          </div>
+          <div class="sigbox">
+            <div class="sigttl">Manager</div>
+            <div class="sigarea" id="sigMgrArea"></div>
+            <div class="sigfoot"><span class="sigts" id="tsM"></span><button class="sigclr" onclick="clrSig('M')">Effacer</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="foot pb">
+    Document confidentiel — Entretien professionnel, art. L6315-1 du Code du travail · Générale d'Optique
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="sp" id="sp"><div></div></div>
+<div class="modal" id="modal">
+  <div class="box">
+    <h3 id="modalTitle">Lien</h3>
+    <p id="modalDesc"></p>
+    <div class="lk"><input id="modalLink" readonly><button class="btn bg" onclick="copyLink()">Copier</button></div>
+    <div class="x"><button class="btn bol" onclick="closeModal()">Fermer</button></div>
+  </div>
+</div>
+
+<script>
+var NS='http://www.w3.org/2000/svg';
+function ge(i){return document.getElementById(i);}
+function gk(k){var el=document.querySelector('[data-k="'+k+'"]');return el?el.value:'';}
+function param(n){var m=location.search.match(new RegExp('[?&]'+n+'=([^&]+)'));return m?m[1]:'';}
+function fNow(){var d=new Date(),a=d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'}),b=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});return a+' à '+b;}
+function toast(m,ms){var t=ge('toast');if(!t)return;t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},ms||3200);}
+function spin(){ge('sp').classList.add('show');}
+function unspin(){ge('sp').classList.remove('show');}
+function baseURL(){return location.origin+location.pathname;}
+
+/* ---------- tableau ÉVOLUTIONS (Hier) ---------- */
+var EVOS=[
+  ['evActivites','Réalisation de nouvelles activités'],
+  ['evCompetences','Acquisition de nouvelles compétences'],
+  ['evFormation','Actions de formation non certifiantes'],
+  ['evCertif','Obtention d\u2019une certification'],
+  ['evPoste','Changement de poste'],
+  ['evSalaire','Augmentation salariale']
+];
+(function buildEvo(){
+  var tb=ge('evoTable');
+  EVOS.forEach(function(r){
+    var k=r[0];
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td class="lab" style="width:38%">'+r[1]+'</td>'+
+      '<td style="text-align:center"><span class="seg" data-seg="'+k+'">'+
+        '<button type="button" onclick="setSeg(\''+k+'\',\'O\')">Oui</button>'+
+        '<button type="button" onclick="setSeg(\''+k+'\',\'N\')">Non</button></span></td>'+
+      '<td><input class="cinp" data-k="'+k+'_p"></td>';
+    tb.appendChild(tr);
+  });
+})();
+var SEGS={};
+function setSeg(k,v){
+  SEGS[k]=(SEGS[k]===v)?'':v;
+  var seg=document.querySelector('[data-seg="'+k+'"]');
+  var b=seg.querySelectorAll('button');
+  b[0].className=SEGS[k]==='O'?'on-y':'';
+  b[1].className=SEGS[k]==='N'?'on-n':'';
+  scheduleSave();
+}
+
+/* ---------- tableau DEMAIN ---------- */
+var DISPO=['','CPF','Plan de développement des compétences','Pro-A','VAE','Bilan de compétences','CEP','Formation interne','Autre'];
+var DEMAIN=[
+  ['dForm','Formation','prec'],
+  ['dCert','Certification','note:diplômes, titres pro, CQP…'],
+  ['dAutre','Autres actions','prec'],
+  ['dPoste','Évolution de poste',''],
+  ['dMob','Souhait de mobilité','']
+];
+(function buildDemain(){
+  var tb=ge('demainTable');
+  function dispoSel(k){
+    var s='<select class="csel" data-k="'+k+'Disp"><option value=""></option>';
+    DISPO.forEach(function(d){if(d)s+='<option>'+d+'</option>';});
+    return s+'</select>';
+  }
+  DEMAIN.forEach(function(r){
+    var k=r[0],lab=r[1],extra=r[2];
+    var labCell='<b>'+lab+'</b>';
+    if(extra==='prec')labCell+='<br><input class="cinp" placeholder="préciser…" data-k="'+k+'Prec">';
+    else if(extra.indexOf('note:')===0)labCell+='<br><span style="font-weight:400;font-size:10.5px">'+extra.slice(5)+'</span>';
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td class="lab">'+labCell+'</td>'+
+      '<td>'+dispoSel(k)+'</td>'+
+      '<td><input class="cinp" data-k="'+k+'Mod"></td>'+
+      '<td><input class="cinp" data-k="'+k+'Date"></td>';
+    tb.appendChild(tr);
+  });
+})();
+
+/* ---------- chips (sélection unique) ---------- */
+function initChips(){
+  document.querySelectorAll('[data-chip]').forEach(function(box){
+    box.querySelectorAll('.chip').forEach(function(c){
+      c.addEventListener('click',function(){
+        var on=c.classList.contains('on');
+        box.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');});
+        if(!on)c.classList.add('on');
+        scheduleSave();
+      });
+    });
+  });
+}
+function chipVal(name){var c=document.querySelector('[data-chip="'+name+'"] .chip.on');return c?c.getAttribute('data-v'):'';}
+function setChip(name,v){
+  var box=document.querySelector('[data-chip="'+name+'"]');if(!box)return;
+  box.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-v')===v);});
+}
+
+/* ---------- auto-grow textareas ---------- */
+function grow(el){el.style.height='auto';el.style.height=(el.scrollHeight+2)+'px';}
+function growAll(){document.querySelectorAll('textarea').forEach(grow);}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA')grow(e.target);});
+
+/* ---------- signatures SVG ---------- */
+var _tsS='',_tsM='';
+function initSig(areaId,which,n){
+  n=n||0;
+  var area=ge(areaId);
+  if(!area||area._ok)return;
+  var w=area.offsetWidth;
+  if(w<10){if(n<40)setTimeout(function(){initSig(areaId,which,n+1);},100);return;}
+  area._ok=true;area._strokes=[];
+  var _cur=null,_curData=null,draw=false;
+  var svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('viewBox','0 0 400 90');
+  svg.setAttribute('style','display:block;width:100%;height:90px;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;background-color:#fff;');
+  var bg=document.createElementNS(NS,'rect');
+  bg.setAttribute('width','400');bg.setAttribute('height','90');bg.setAttribute('fill','#fff');
+  svg.appendChild(bg);area.appendChild(svg);
+  function getPos(e){
+    var r=svg.getBoundingClientRect();
+    var s=e.changedTouches?e.changedTouches[0]:e.touches?e.touches[0]:e;
+    return[Math.min(99,Math.max(0,Math.round((s.clientX-r.left)/r.width*99))),
+           Math.min(99,Math.max(0,Math.round((s.clientY-r.top)/r.height*99)))];
+  }
+  function stamp(){
+    if(which==='S'){if(!_tsS){_tsS=fNow();ge('tsS').textContent='Signé le '+_tsS;}}
+    else{if(!_tsM){_tsM=fNow();ge('tsM').textContent='Signé le '+_tsM;}}
+  }
+  function startDraw(p){
+    draw=true;stamp();
+    _curData=[p[0],p[1]];area._strokes.push(_curData);
+    _cur=document.createElementNS(NS,'path');
+    _cur.setAttribute('stroke','#1A1A1A');_cur.setAttribute('stroke-width','3');
+    _cur.setAttribute('stroke-linecap','round');_cur.setAttribute('stroke-linejoin','round');_cur.setAttribute('fill','none');
+    _cur.setAttribute('d','M'+(p[0]/99*400).toFixed(1)+','+(p[1]/99*90).toFixed(1));
+    svg.appendChild(_cur);
+  }
+  function moveDraw(p){
+    if(!draw||!_cur)return;
+    _curData.push(p[0],p[1]);
+    _cur.setAttribute('d',_cur.getAttribute('d')+'L'+(p[0]/99*400).toFixed(1)+','+(p[1]/99*90).toFixed(1));
+  }
+  function endDraw(){draw=false;_cur=null;_curData=null;}
+  document.addEventListener('touchmove',function(e){if(draw)try{e.preventDefault();}catch(x){}},{passive:false});
+  svg.addEventListener('mousedown',function(e){e.preventDefault();startDraw(getPos(e));});
+  svg.addEventListener('mousemove',function(e){if(!draw)return;e.preventDefault();moveDraw(getPos(e));});
+  svg.addEventListener('mouseup',endDraw);svg.addEventListener('mouseleave',endDraw);
+  svg.addEventListener('touchstart',function(e){e.preventDefault();e.stopPropagation();startDraw(getPos(e));},{passive:false,capture:true});
+  svg.addEventListener('touchmove',function(e){e.preventDefault();e.stopPropagation();moveDraw(getPos(e));},{passive:false,capture:true});
+  svg.addEventListener('touchend',function(e){e.preventDefault();endDraw();},{passive:false});
+  svg.addEventListener('touchcancel',endDraw);
+}
+function clrSig(which){
+  var area=ge(which==='S'?'sigSalArea':'sigMgrArea');if(!area)return;
+  area._strokes=[];
+  var svg=area.querySelector('svg');
+  if(svg){svg.querySelectorAll('path').forEach(function(p){svg.removeChild(p);});}
+  if(which==='S'){_tsS='';ge('tsS').textContent='';}else{_tsM='';ge('tsM').textContent='';}
+}
+function sigStrokes(areaId){var a=ge(areaId);return(a&&a._strokes)?a._strokes:[];}
+function renderSigStatic(areaId,strokes){
+  var area=ge(areaId);if(!area)return;
+  area.innerHTML='';area._ok=true;area._strokes=strokes||[];
+  var svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('viewBox','0 0 400 90');
+  svg.setAttribute('style','display:block;width:100%;height:90px;background-color:#fff;');
+  var bg=document.createElementNS(NS,'rect');bg.setAttribute('width','400');bg.setAttribute('height','90');bg.setAttribute('fill','#fff');svg.appendChild(bg);
+  (strokes||[]).forEach(function(s){
+    if(!s||s.length<2)return;
+    var d='M'+(s[0]/99*400).toFixed(1)+','+(s[1]/99*90).toFixed(1);
+    for(var j=2;j<s.length;j+=2)d+='L'+(s[j]/99*400).toFixed(1)+','+(s[j+1]/99*90).toFixed(1);
+    var p=document.createElementNS(NS,'path');
+    p.setAttribute('stroke','#1A1A1A');p.setAttribute('stroke-width','3');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');p.setAttribute('fill','none');p.setAttribute('d',d);
+    svg.appendChild(p);
+  });
+  area.appendChild(svg);
+}
+
+/* ---------- état ---------- */
+function collect(withSig){
+  var o={f:{},seg:{},nature:chipVal('nature'),natureDernier:chipVal('natureDernier')};
+  document.querySelectorAll('[data-k]').forEach(function(el){o.f[el.getAttribute('data-k')]=el.value;});
+  o.seg=SEGS;
+  if(withSig){o.sigS=sigStrokes('sigSalArea');o.sigM=sigStrokes('sigMgrArea');o.tsS=_tsS;o.tsM=_tsM;}
+  return o;
+}
+function apply(o,ro){
+  if(!o)return;
+  if(o.f)Object.keys(o.f).forEach(function(k){var el=document.querySelector('[data-k="'+k+'"]');if(el)el.value=o.f[k];});
+  if(o.nature)setChip('nature',o.nature);
+  if(o.natureDernier)setChip('natureDernier',o.natureDernier);
+  if(o.seg)Object.keys(o.seg).forEach(function(k){if(o.seg[k])setSeg(k,o.seg[k]);});
+  if(ro){
+    renderSigStatic('sigSalArea',o.sigS);renderSigStatic('sigMgrArea',o.sigM);
+    if(o.tsS){_tsS=o.tsS;ge('tsS').textContent='Signé le '+o.tsS;}
+    if(o.tsM){_tsM=o.tsM;ge('tsM').textContent='Signé le '+o.tsM;}
+  }
+  growAll();
+}
+function comp(o){return LZString.compressToEncodedURIComponent(JSON.stringify(o));}
+function decomp(s){try{return JSON.parse(LZString.decompressFromEncodedURIComponent(s));}catch(e){return null;}}
+
+/* ---------- raccourcisseur is.gd / TinyURL ---------- */
+function shorten(longUrl,cb){
+  var done=false;
+  function finish(u){if(done)return;done=true;cb(u);}
+  setTimeout(function(){finish(longUrl);},5000);
+  function tiny(){
+    fetch('https://tinyurl.com/api-create.php?url='+encodeURIComponent(longUrl))
+      .then(function(r){return r.text();})
+      .then(function(t){finish((t&&t.indexOf('http')===0)?t:longUrl);})
+      .catch(function(){finish(longUrl);});
+  }
+  fetch('https://is.gd/create.php?format=json&url='+encodeURIComponent(longUrl))
+    .then(function(r){return r.json();})
+    .then(function(j){if(j&&j.shorturl){finish(j.shorturl);}else{tiny();}})
+    .catch(function(){tiny();});
+}
+
+/* ---------- brouillon ---------- */
+function saveDraft(){
+  spin();
+  var longUrl=baseURL()+'?d='+comp(collect(false));
+  shorten(longUrl,function(u){unspin();showLink(u,'Lien de pré-remplissage','Partagez ce lien pour préremplir ou reprendre la saisie plus tard. Les signatures ne sont pas incluses.');});
+}
+function showLink(u,title,desc){ge('modalTitle').textContent=title;ge('modalDesc').textContent=desc;ge('modalLink').value=u;ge('modal').classList.add('show');}
+function closeModal(){ge('modal').classList.remove('show');}
+function copyLink(){
+  var i=ge('modalLink');i.select();i.setSelectionRange(0,99999);
+  try{navigator.clipboard.writeText(i.value);}catch(e){try{document.execCommand('copy');}catch(x){}}
+  toast('Lien copié');
+}
+
+/* ---------- envoi RH (lien court signé) ---------- */
+function validate(){
+  var miss=[];
+  if(!gk('societe'))miss.push('la société');
+  if(!gk('nom'))miss.push('le nom');
+  if(!gk('prenom'))miss.push('le prénom');
+  if(miss.length){toast('Veuillez renseigner '+miss.join(', '));return false;}
+  return true;
+}
+function sendRH(){
+  if(!validate())return;
+  spin();
+  var longUrl=baseURL()+'?e='+comp(collect(true));
+  shorten(longUrl,function(u){
+    unspin();
+    var pr=gk('prenom'),no=gk('nom'),soc=gk('societe');
+    var subj='[RH] Entretien professionnel - '+pr+' '+no+(soc?' ('+soc+')':'');
+    var body='Bonjour,\n\nVeuillez trouver le compte rendu signé de l\u2019entretien professionnel de '+pr+' '+no+(soc?' ('+soc+')':'')+', à télécharger via ce lien :\n'+u+'\n\nOuvrez le lien puis cliquez sur « Télécharger le PDF ».\n\nCordialement,';
+    clearLS();
+    window.location.href='mailto:ressources-humaines@groupe-edgard.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  });
+}
+
+/* ---------- export PDF (pagination par blocs) ---------- */
+/* Fige chaque champ en bloc texte qui s'étale (html2canvas rogne les textarea/input). */
+function freezeFields(){
+  var subs=[];
+  document.querySelectorAll('#wrap input,#wrap textarea,#wrap select').forEach(function(el){
+    var val;
+    if(el.tagName==='SELECT'){var op=el.options[el.selectedIndex];val=(el.value==='')?'':(op?op.text:'');}
+    else if(el.type==='date'){val=el.value?el.value.split('-').reverse().join('/'):'';}
+    else val=el.value;
+    var cs=getComputedStyle(el);
+    var div=document.createElement('div');
+    div.className='capfrz';
+    div.style.fontFamily=cs.fontFamily;div.style.fontSize=cs.fontSize;div.style.fontWeight=cs.fontWeight;
+    div.style.fontStyle=cs.fontStyle;div.style.lineHeight=cs.lineHeight;div.style.color=cs.color;
+    div.style.letterSpacing=cs.letterSpacing;div.style.textAlign=cs.textAlign;
+    ['top','right','bottom','left'].forEach(function(s){
+      div.style['padding-'+s]=cs.getPropertyValue('padding-'+s);
+      div.style['border-'+s]=cs.getPropertyValue('border-'+s+'-width')+' '+cs.getPropertyValue('border-'+s+'-style')+' '+cs.getPropertyValue('border-'+s+'-color');
+    });
+    div.style.borderRadius=cs.borderRadius;
+    div.style.boxSizing='border-box';div.style.width='100%';div.style.background='transparent';
+    div.style.whiteSpace='pre-wrap';div.style.wordBreak='break-word';div.style.overflowWrap='anywhere';
+    var mh=parseFloat(cs.minHeight)||0;if(mh)div.style.minHeight=mh+'px';
+    div.textContent=(val&&val.length)?val:'\u00A0';
+    el.parentNode.insertBefore(div,el);
+    el.style.display='none';
+    subs.push({el:el,div:div});
+  });
+  return subs;
+}
+function unfreeze(subs){subs.forEach(function(s){if(s.div&&s.div.parentNode)s.div.parentNode.removeChild(s.div);s.el.style.display='';});}
+
+/* Pagination : découpe chaque bloc trop haut, puis remplit les pages, puis
+   tire du contenu vers la dernière page si elle est presque vide (anti page-signatures-seule). */
+function buildUnits(bounds,pageHpx){
+  var u=[];
+  bounds.forEach(function(b){
+    if(b.bottom-b.top<=pageHpx){u.push({top:b.top,bottom:b.bottom});}
+    else{var y=b.top;while(b.bottom-y>pageHpx){u.push({top:y,bottom:y+pageHpx});y+=pageHpx;}u.push({top:y,bottom:b.bottom});}
+  });
+  return u;
+}
+function packPages(u,pageHpx){
+  var pages=[],cur=[];
+  for(var i=0;i<u.length;i++){
+    if(cur.length&&(u[i].bottom-u[cur[0]].top>pageHpx)){pages.push(cur);cur=[];}
+    cur.push(i);
+  }
+  if(cur.length)pages.push(cur);
+  return pages;
+}
+function balancePages(pages,u,pageHpx){
+  var MIN=Math.round(pageHpx*0.30),guard=0;
+  while(pages.length>=2&&guard++<60){
+    var last=pages[pages.length-1],prev=pages[pages.length-2];
+    var lastH=u[last[last.length-1]].bottom-u[last[0]].top;
+    if(lastH>=MIN)break;
+    if(prev.length<=1)break;
+    var moveIdx=prev[prev.length-1];
+    if(u[last[last.length-1]].bottom-u[moveIdx].top>pageHpx)break;
+    prev.pop();last.unshift(moveIdx);
+  }
+  return pages;
+}
+async function exportPDF(){
+  spin();
+  document.body.classList.add('capturing');
+  var subs=freezeFields();
+  await new Promise(function(r){setTimeout(r,90);});
+  try{
+    var wrap=ge('wrap');
+    var hCss=wrap.scrollHeight;
+    var scale=hCss>14000?1.2:(hCss>9000?1.6:2);
+    var cv=await html2canvas(wrap,{scale:scale,backgroundColor:'#ffffff',useCORS:true,logging:false,windowWidth:880});
+    var wrapTop=wrap.getBoundingClientRect().top;
+    var bounds=[];
+    wrap.querySelectorAll('.pb').forEach(function(el){
+      var r=el.getBoundingClientRect();
+      bounds.push({top:Math.max(0,Math.round((r.top-wrapTop)*scale)),bottom:Math.round((r.bottom-wrapTop)*scale)});
+    });
+    var P=window.jspdf.jsPDF;
+    var pdf=new P({orientation:'portrait',unit:'mm',format:'a4'});
+    var pageW=210,pageH=297,margin=8,usableW=pageW-2*margin,usableH=pageH-2*margin;
+    var pxPerMm=cv.width/usableW;
+    var pageHpx=Math.floor(usableH*pxPerMm);
+
+    var units=buildUnits(bounds,pageHpx);
+    var pages=balancePages(packPages(units,pageHpx),units,pageHpx);
+    var ranges=pages.map(function(pg){return [units[pg[0]].top,units[pg[pg.length-1]].bottom];});
+    if(!ranges.length)ranges=[[0,cv.height]];
+
+    for(var i=0;i<ranges.length;i++){
+      var y0=ranges[i][0],h=ranges[i][1]-ranges[i][0];if(h<=0)continue;
+      var tmp=document.createElement('canvas');tmp.width=cv.width;tmp.height=h;
+      var ctx=tmp.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,h);
+      ctx.drawImage(cv,0,y0,cv.width,h,0,0,cv.width,h);
+      var img=tmp.toDataURL('image/jpeg',0.92);
+      if(i>0)pdf.addPage();
+      pdf.addImage(img,'JPEG',margin,margin,usableW,h/pxPerMm);
+    }
+    var nm=(gk('prenom')+'_'+gk('nom')).replace(/[^A-Za-z0-9_\-]/g,'')||'collaborateur';
+    pdf.save('Entretien_Professionnel_'+nm+'.pdf');
+  }catch(e){toast('Erreur lors de l\u2019export PDF');}
+  unfreeze(subs);
+  document.body.classList.remove('capturing');
+  unspin();
+}
+
+/* ---------- sauvegarde locale ---------- */
+var LSK='gdo_epp_v1';
+function readLS(){try{var s=localStorage.getItem(LSK);return s?JSON.parse(s):null;}catch(e){return null;}}
+function writeLS(o){try{localStorage.setItem(LSK,JSON.stringify(o));}catch(e){}}
+function clearLS(){try{localStorage.removeItem(LSK);}catch(e){}}
+function scheduleSave(){clearTimeout(window._sv);window._sv=setTimeout(saveNow,800);}
+function saveNow(){if(document.body.classList.contains('ro'))return;writeLS(collect(false));}
+function initAutosave(){document.addEventListener('input',scheduleSave);document.addEventListener('change',scheduleSave);}
+function maybeOfferRestore(){
+  var o=readLS();if(!o||!o.f)return;
+  var nm=((o.f.prenom||'')+' '+(o.f.nom||'')).trim();
+  var hasContent=false;
+  Object.keys(o.f).forEach(function(k){if(k!=='dateEntretien'&&(o.f[k]||'').trim())hasContent=true;});
+  if(!hasContent){clearLS();return;}
+  ge('restoreInfo').textContent='Entretien en cours sauvegardé'+(nm?' — '+nm:'')+(o.f.societe?' ('+o.f.societe+')':'')+'.';
+  ge('restoreBar').style.display='flex';ge('restoreBar')._data=o;
+}
+function doRestore(){var o=ge('restoreBar')._data;if(o)apply(o,false);ge('restoreBar').style.display='none';toast('Brouillon restauré');}
+function doFresh(){clearLS();ge('restoreBar').style.display='none';}
+
+/* ---------- date du jour ---------- */
+function defaultDate(){var el=document.querySelector('[data-k="dateEntretien"]');if(el&&!el.value){var d=new Date();el.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}}
+
+/* ---------- vue lecture seule (RH) ---------- */
+function enterReadonly(){
+  document.body.classList.add('ro');
+  var pr=gk('prenom'),no=gk('nom'),soc=gk('societe');
+  ge('roBanner').textContent='Entretien professionnel signé — '+(pr+' '+no).trim()+(soc?' · '+soc:'')+'.  Cliquez sur « Télécharger le PDF ».';
+}
+
+/* ---------- init ---------- */
+function boot(){
+  initChips();
+  var e=param('e');
+  if(e){var o=decomp(e);if(o){apply(o,true);enterReadonly();growAll();return;}}
+  initSig('sigSalArea','S');initSig('sigMgrArea','M');
+  var d=param('d');
+  if(d){var o2=decomp(d);if(o2){apply(o2,false);toast('Saisie restaurée');}}
+  else{defaultDate();maybeOfferRestore();}
+  initAutosave();
+  growAll();
+}
+document.addEventListener('DOMContentLoaded',boot);
+window.addEventListener('load',function(){if(!document.body.classList.contains('ro')){initSig('sigSalArea','S');initSig('sigMgrArea','M');}});
+</script>
+</body>
+</html>
