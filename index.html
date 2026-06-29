@@ -682,11 +682,11 @@ async function exportPDF(){
   unspin();
 }
 
-/* ---------- sauvegarde locale ---------- */
+/* ---------- sauvegarde de session (purgée à la fermeture de l'onglet) ---------- */
 var LSK='gdo_epp_v1';
-function readLS(){try{var s=localStorage.getItem(LSK);return s?JSON.parse(s):null;}catch(e){return null;}}
-function writeLS(o){try{localStorage.setItem(LSK,JSON.stringify(o));}catch(e){}}
-function clearLS(){try{localStorage.removeItem(LSK);}catch(e){}}
+function readLS(){try{var s=sessionStorage.getItem(LSK);return s?JSON.parse(s):null;}catch(e){return null;}}
+function writeLS(o){try{sessionStorage.setItem(LSK,JSON.stringify(o));}catch(e){}}
+function clearLS(){try{sessionStorage.removeItem(LSK);}catch(e){}}
 function scheduleSave(){clearTimeout(window._sv);window._sv=setTimeout(saveNow,800);}
 function saveNow(){if(document.body.classList.contains('ro'))return;writeLS(collect(false));}
 function initAutosave(){document.addEventListener('input',scheduleSave);document.addEventListener('change',scheduleSave);}
